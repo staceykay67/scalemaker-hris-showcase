@@ -1,6 +1,6 @@
 # Scalemaker HRis — Product Showcase
 
-Scalemaker HRis is an HRIS and applicant tracking system (ATS) built for small employers and the HR consultants who support them. It covers the full employee lifecycle in one place: recruiting, hiring, onboarding, employee files, performance, contractors, time and attendance, leave, messages, surveys, payroll export, offboarding, and company structure.
+Scalemaker HRis is an HRIS and applicant tracking system (ATS) built for small employers and the HR consultants who support them. It covers the full employee lifecycle in one place: recruiting, hiring, onboarding, employee files, performance, contractors, time and attendance, shift scheduling, leave, expenses, messages, surveys, payroll export, offboarding, and company structure.
 
 **Built for the employee who uses it twice a year, not the administrator who uses it twice a day.** Every screen is checked against the question "Would someone who hasn't logged in for six months know exactly what to do?", and admin depth stays behind the scenes.
 
@@ -16,7 +16,7 @@ This repository is a **portfolio showcase**. It describes the product's design a
 - **Prehires.** The Employees list has a Prehires view for Pending hire, Pending contingencies, and Pending start. Active + Leave shows only Active and On leave. Prehires stay off the org chart and directory until they start. Companies that aren't storing sensitive personal data have their own onboarding checklist.
 - **Hiring history.** A timeline on the hire and a report across hiring. On the Profile, hiring history is collapsed.
 - **Onboarding templates** customized for each company.
-- **Structured offer terms.** An offer carries title, pay, department, location, full-time or part-time, work arrangement, worker type, and start date. The letter and snapshot are built from those fields. Pay basis locks to the Job. Location and start date are required to send.
+- **Structured offer terms.** An offer carries title, pay, department, location, full-time or part-time, work arrangement, worker type, and start date. The letter and snapshot are built from those fields. Pay basis locks to the Job. Location and start date are required to send. On the job pipeline, one panel previews the offer and sends it. Draft terms are saved.
 - **E-signatures** in the product for offers, Form I-9, and policies.
 - **One role-aware shell.** Plain menu labels, including **Jobs & Recruiting**, My Desk pinned for employees, a home that fits the role, and buttons only when that person can use them. Clicking a company, employee, job, request, or task opens it, and each page has a clear way back. Explanations start collapsed. Expanders close on an outside click.
 - **My Desk.** Rebuilt for hourly and exempt staff. The clock card shows live punch status. Punches save instantly and never wait on a passkey or location. A collapsed AI guide card sits on My Desk.
@@ -24,7 +24,7 @@ This repository is a **portfolio showcase**. It describes the product's design a
 - **Getting started.** A new user follows three plain steps: create your password, secure your account, and you're ready. Sign-in help sits where people look for it.
 - **Passkeys.** Admins, consultants, and employees can set up a passkey once per device after a normal sign-in, then sign in with one tap on desktop and phone. The setup offer is a small link beside the person's name, not a large card. Idle sign-out is unchanged.
 - **Fine-grained roles** with per-module permissions and applicant scope. A person's record can grant or remove a permission, and the change history stays on the record. A hiring stage lead can advance or reject candidates at their stage. Permission sections sit behind a click.
-- **Multi-company consulting.** Consultants see only the companies assigned to them, and their home shows setup status. Credentials are tracked, and a new client assignment waits on current credentials. Credentials collapse after save. A credential expiry does not cut access on its own. Assigned HR consultants are shown at the client company.
+- **Multi-company consulting.** Consultants see only the companies assigned to them, and their home shows setup status. Credentials are tracked, and a new client assignment waits on current credentials. Credentials collapse after save. A credential expiry does not cut access on its own. Assigned HR consultants are shown at the client company. A company admin can book time with their consultant from inside the app.
 - **Tasks** grouped by person for admins, with recruiting to-dos included. Admins and Assist can complete their reports' tasks. Errors show inline.
 - **ATS** with the applied date, stage interviewers, paused jobs, video interviews, Self Schedule, rescheduling with limits, and an append-only scheduling history. An unsent Self Schedule invite follows the current stage interviewer. Applicants review a resume prefill before they submit and can remove a chosen resume. Word resumes preview on the page. Resume import also fills in a LinkedIn or portfolio link. The Jobs list shows job status, and a permitted user can change it. The Offer card's action is Make offer.
 - **Recruiting reach.** Organic job feeds for Indeed and ZipRecruiter, a per-job Post to job boards switch on the Job boards card, and applicant source tracking.
@@ -33,21 +33,23 @@ This repository is a **portfolio showcase**. It describes the product's design a
 - **My information.** Employees open Profile first. Sections the admin controls are marked Set by your admin. Contact details can be updated without HR approval. Acknowledgement name mismatches show on the form. Benefits includes I am declining coverage.
 - **Pay classification on the Job.** Hourly vs Salary, FLSA status, and exempt basis live on the Job, not on each person. A pay change is only the amount. Frequency comes from the company pay cycle. Overtime follows non-exempt status. The profile header shows the classification.
 - **Job catalog.** Each job has a Work arrangement of Regular, Temporary, or Seasonal (default Regular), separate from employment type, and a private compensation range (minimum and maximum) for HR internal reference only. The range does not set pay or advertised ranges.
-- **Performance.** Company setup has a Performance area. Goals, Reviews, and Coaching start on. Employees can add and edit their own goals. Goals are collaborative. Coaching has an audit trail. Unshared coaching notes are hidden from HR by default. Feedback, Discipline, and PIPs are Coming.
-- **Contractors** with W-9 status and 1099 totals.
+- **Jobs and postings.** A job is a role in the catalog. One job can have many postings. The system proposes a merge when two roles look like duplicates.
+- **Performance.** Company setup has a Performance area. Goals, Reviews, and Coaching start on. Employees can add and edit their own goals. Goals are collaborative. Coaching has an audit trail. Unshared coaching notes are hidden from HR by default. An employee acknowledges a review. Feedback surveys are on. An overdue-reviews desk lists reviews that are late. Discipline and PIPs are Coming.
+- **Contractors** with W-9 status and 1099 totals. A 1099 contractor can be converted to a W-2 employee. The history is kept and the conversion is audited.
 - **Messages** for company announcements and an Ask HR channel. Ask HR routes to a role seat, and each question is its own thread.
 - **Surveys** for company admins and employees, with reporting filters, as-of snapshots, and an invitation email.
 - **Quality of Hire.** At day 30, 60, and 90 after a hire, the hire's current manager gets a short named pulse survey: engagement 1–5, fit with company values 1–5, and would you hire again yes/no with an optional comment. If no manager is set, the send is skipped and logged, and a later manager still gets it. One reminder email and a My Desk task. Existing new-hire 30/60/90 surveys are unchanged.
-- **Phone time clock.** Clock in and out from a phone. Times show in the company's time zone. A downloadable phone setup guide walks through the steps. The home-screen icon uses the company mark and opens each user's own landing page. The mobile apps are prepared for an app-store release.
+- **Phone time clock.** Clock in and out from a phone. Times show in the company's time zone. Clock-in can be geofenced, follow state-specific time rules, or use a QR kiosk. A downloadable phone setup guide walks through the steps. The home-screen icon uses the company mark and opens each user's own landing page. The mobile apps are prepared for an app-store release.
+- **Shift scheduling.** A week view, shift templates, and employee availability. My Desk has a shift card. Shift swaps and open-shift pickup wait on a manager to approve or deny. The week shows attendance flags and overtime warnings, plus a weekly labor summary.
 - **FLSA status** comes from the person's Job, exempt or non-exempt. Exempt employees use an attendance-only clock. Non-exempt time calculates weekly overtime.
 - **Break pay.** Completed breaks under a company-set threshold (default 30 minutes) count as paid. Longer ones are unpaid meal breaks.
-- **Punch review.** Compact per-period timelines. A pending clock-out pairs with its clock-in on one card for manager review. Approvers can see the original time on a correction. Prior-period punch adjustments land on the next payroll.
+- **Punch review.** Compact per-period timelines. A pending clock-out pairs with its clock-in on one card for manager review. The employee approves their punches as part of review. Approvers can see the original time on a correction. Prior-period punch adjustments land on the next payroll.
 - **Missed punches** left unresolved when a pay period closes. Setup chooses whether to hold payroll or pay that time on an off-cycle or the next payroll. The default does not hold payroll. An admin can resolve or clear one in a past pay period.
-- **Leave desk** in Time. Managers see dates only. A long leave for a manager asks who covers the team. The request form has Cancel, and a double-clicked request is saved once. A time-off request can start today, and the end date starts as the start date.
+- **Leave desk** in Time. Managers see dates only. A long leave for a manager asks who covers the team. The request form has Cancel, and a double-clicked request is saved once. A time-off request can start today, and the end date starts as the start date. A request can be a half day. A task opens the request, with Approve or Deny on the page.
 - **Person fallback.** Work for someone who is terminated, exiting, or on leave goes to the next active person, and the handoff is logged.
 - **Exits** on both records levels. A person confirms the exit, tasks route to roles, and direct reports get an interim owner before the last day.
 - **Employment history** for job, pay, and manager changes, including changes dated in the future.
-- **Compliance** for Form I-9, Form W-4, state withholding, and new-hire reporting, with a clear status on each person. Form I-9 has an audit trail and a retention schedule that shows when each I-9 can be purged. Automated state new-hire reporting and E-Verify are built and off until a company opts in.
+- **Compliance** for Form I-9, Form W-4, state withholding, and new-hire reporting, with a clear status on each person. Form I-9 has an audit trail and a retention schedule that shows when each I-9 can be purged. When a due date has no owner, an escalation owner can be assigned from that row. Automated state new-hire reporting and E-Verify are built and off until a company opts in.
 - **Work state.** Each person has a detected work state so state-specific rules can apply.
 - **Records requests and OSHA.** Clocks track response deadlines for employee records requests. Accommodation requests are logged, and so is each view of an employee record. An OSHA injury and illness intake opens follow-up tasks that close out.
 - **Voluntary EEO** on both records levels. Answers stay out of hiring views and are reported only as aggregate counts.
@@ -57,7 +59,9 @@ This repository is a **portfolio showcase**. It describes the product's design a
 - **Payroll and benefits export.** Ready-made payroll formats for common small-business providers, a standard file for any other provider, and a benefits carrier change file. Column order follows the vendor or carrier. The direct deposit form has safeguards. Pay can be split across more than one direct deposit account.
 - **AI advisor** on fictional demo companies only. It helps people find a screen, and a person confirms any change.
 - **AI guide.** A downloadable guide per seat. People bring their own AI app; the company does not run it. Click-by-click workflows, a HRis helps tab limited to the viewer's level and below, and a collapsed AI guide card on My Desk.
-- **Admin assist** with a clear banner and full audit attribution.
+- **Admin assist** with a clear banner and full audit attribution. Every assisted action is saved to the audit log, including an assisted e-signature.
+- **Expenses.** An employee can submit an expense for reimbursement.
+- Small fixes across compliance, jobs, setup, applicants, and the employee profile.
 
 ---
 
@@ -223,7 +227,7 @@ flowchart LR
 
 ### Consultants and multiple companies
 
-HR consultants can serve several client companies. A consultant sees **only the companies assigned to them**, listed under *Your Companies* on their My access tab. A consultant's home shows setup status. Assigned HR consultants are shown at the client company.
+HR consultants can serve several client companies. A consultant sees **only the companies assigned to them**, listed under *Your Companies* on their My access tab. A consultant's home shows setup status. Assigned HR consultants are shown at the client company. A company admin can book time with their consultant from inside the app.
 
 Each consultant's credentials are tracked. Every consultant holds an HR certification. A new client company can be assigned only when that consultant's credentials are current. Credentials collapse after save. A credential expiry does not cut access on its own.
 
@@ -257,6 +261,10 @@ A company admin can help an employee at their own company who is stuck getting s
 
 Opted-in profile notes stay on the person's profile. Employee files is separate from role-based visibility and never shows sensitive PII.
 
+### Document import
+
+One drop zone takes documents. It checks the records level and shows a review screen before anything is saved.
+
 ### My information
 
 Employees have a **My information** page. It opens on **Profile** first. Sections the admin controls are marked **Set by your admin**. Employees can update their own contact details without HR approval. An acknowledgement name mismatch is shown on the form. Benefits includes **I am declining coverage**.
@@ -267,9 +275,20 @@ Employees have a **My information** page. It opens on **Profile** first. Section
 
 Contractors follow a contractor path. The record shows W-9 status and 1099 totals.
 
+A 1099 contractor can be converted to a W-2 employee. The history is kept, and the conversion is audited.
+
+```mermaid
+flowchart LR
+    Contractor["1099 contractor"] --> Convert["Convert to a W-2 employee"]
+    Convert --> History["History kept"]
+    Convert --> Audited["Conversion audited"]
+    History --> Employee["W-2 employee"]
+    Audited --> Employee
+```
+
 ## Messages
 
-Messages has two parts. **Announcements** go to the whole company. **Ask HR** is the channel for questions to HR. Ask HR routes each question to a role seat. Each question is its own thread.
+Messages has two parts. **Announcements** go to the whole company. **Ask HR** is the channel for questions to HR. Ask HR routes each question to a role seat. Ask HR routing has been refreshed. Each question is its own thread.
 
 ```mermaid
 flowchart LR
@@ -367,7 +386,7 @@ flowchart TB
 
 ## Performance
 
-Company setup has a **Performance** area. **Goals**, **Reviews**, and **Coaching** start on. Employees may add and edit their own goals. Goals are collaborative. Coaching has an audit trail. Unshared coaching notes are hidden from HR by default. **Feedback**, **Discipline**, and **PIPs** are marked Coming.
+Company setup has a **Performance** area. **Goals**, **Reviews**, and **Coaching** start on. Employees may add and edit their own goals. Goals are collaborative. Coaching has an audit trail. Unshared coaching notes are hidden from HR by default. The employee acknowledges a review. Feedback surveys collect feedback. An overdue-reviews desk lists reviews that are late. **Discipline** and **PIPs** are marked Coming.
 
 ```mermaid
 flowchart LR
@@ -375,14 +394,17 @@ flowchart LR
     On --> Goals["Employees add and edit their own collaborative goals"]
     On --> Coach["Coaching with an audit trail"]
     Coach --> Hidden["Unshared notes hidden from HR by default"]
-    Setup --> Coming["Feedback, Discipline, and PIPs: Coming"]
+    On --> Ack["Employee acknowledges a review"]
+    On --> Surveys["Feedback surveys"]
+    On --> Desk["Overdue-reviews desk"]
+    Setup --> Coming["Discipline and PIPs: Coming"]
 ```
 
 ---
 
 ## Time
 
-Employees can clock in and out on a phone time clock. The clock card on My Desk shows live punch status. A punch saves instantly and never waits on a passkey or location. Times show in the company's time zone. The mobile apps are prepared for an app-store release.
+Employees can clock in and out on a phone time clock. The clock card on My Desk shows live punch status. A punch saves instantly and never waits on a passkey or location. Times show in the company's time zone. Clock-in can be limited to a geofence, follow state-specific time rules, or start from a QR kiosk. The mobile apps are prepared for an app-store release.
 
 A downloadable **phone setup** guide walks through adding the clock to a phone. The home-screen icon uses the company mark and opens each user's own landing page.
 
@@ -409,7 +431,7 @@ flowchart LR
 
 A manager with direct reports can review, edit, and approve punches for their own team. **Punch review** does not require a company-wide timeclock privilege.
 
-Punch review is a compact timeline per pay period. A pending clock-out request pairs into the same card as its clock-in, even when the two are far apart, and is flagged for manager review. The punched side is green. The requested side is yellow and marked **Pending approval**, with **Approve** and **Deny**. Approvers can see the original time on a correction.
+Punch review is a compact timeline per pay period. The employee approves their punches as part of review. A pending clock-out request pairs into the same card as its clock-in, even when the two are far apart, and is flagged for manager review. The punched side is green. The requested side is yellow and marked **Pending approval**, with **Approve** and **Deny**. Approvers can see the original time on a correction.
 
 ### When a pay period closes
 
@@ -419,13 +441,33 @@ A missed punch that is still unresolved when the pay period closes stays open. I
 flowchart LR
     Punch["Punch saves instantly"] --> Status["Live status on the clock card"]
     Status --> Pair["Clock-in and pending clock-out on one card"]
-    Pair --> Review["Manager Punch review"]
+    Pair --> Emp["Employee approval"]
+    Emp --> Review["Manager Punch review"]
     Review --> Timeline["Compact per-period timelines"]
     Timeline --> Close["Pay period close"]
     Close --> Missed["Missed punch handling"]
     Close --> Next["Prior-period adjustments on next payroll"]
     Missed --> Export["Payroll export"]
     Next --> Export
+```
+
+---
+
+## Shift scheduling
+
+Shift scheduling shows the week. A company can save shift templates. Employees set when they are available. My Desk has a shift card.
+
+An employee can request a shift swap or pick up an open shift. A manager approves or denies the request. The week flags attendance issues and warns about overtime. A weekly labor summary rolls up scheduled time.
+
+```mermaid
+flowchart LR
+    Employee["Employee"] --> Choice{"Swap or open shift"}
+    Choice -- "Swap" --> Swap["Shift swap request"]
+    Choice -- "Open shift" --> Open["Open-shift pickup"]
+    Swap --> Manager["Manager"]
+    Open --> Manager
+    Manager -- "Approve" --> Updated["Shift updated"]
+    Manager -- "Deny" --> Unchanged["Shift unchanged"]
 ```
 
 ---
@@ -443,7 +485,7 @@ flowchart LR
     Decision -- "Denied" --> Stop["Denied"]
 ```
 
-An employee requests leave with a plain-language picker: own health, a family member, a new child, military, or other. The product suggests leave types for that employee's state. Suggestions include intermittent leave and the option to use paid leave. New time-off requests skip company holidays. A time-off request can start on today's date. The end date starts as the start date. The form has a **Cancel** button. A double-clicked request is saved once.
+An employee requests leave with a plain-language picker: own health, a family member, a new child, military, or other. The product suggests leave types for that employee's state. Suggestions include intermittent leave and the option to use paid leave. New time-off requests skip company holidays. A time-off request can start on today's date. The end date starts as the start date. A request can be a half day. It follows approver routing. A task opens the request, with **Approve** or **Deny** on the page. The form has a **Cancel** button. A double-clicked request is saved once.
 
 HR works from a queue. The queue has an FMLA-style eligibility calculator, notice and certification deadlines, and the required notices. Intermittent leave tracks hours. Overlapping leave banks are drawn down together.
 
@@ -464,6 +506,12 @@ Approvals for time off and timesheets move with the coverage, along with unfinis
 A manager or HR can instead choose **Keep with** that person and push the due dates. Time-off, timecard, and expense approvals are never left waiting.
 
 On return, a **Decide on return** task lets the employer hand the work back, or let the cover keep it for one to four weeks. Employees are told who their interim approver is. They are not told why.
+
+---
+
+## Expenses
+
+An employee can submit an expense for reimbursement.
 
 ---
 
@@ -523,7 +571,7 @@ Records without sensitive personal data keep the reason category, notes, and doc
 
 ## Applicant tracking
 
-- Job postings, applications, and candidate notes.
+- Jobs and postings, applications, and candidate notes. A job is a role in the catalog. One job can have many postings. When two roles look like duplicates, the system proposes a merge.
 - The applied date shows next to each applicant.
 - Jobs can be filtered by status, location, and department. The Jobs list shows each job's status, and a permitted user can change it there.
 - Each job has a **Work arrangement** of Regular, Temporary, or Seasonal. The default is Regular. It is separate from employment type. A private compensation range (minimum and maximum) is for HR internal reference only. It does not set pay or advertised ranges.
@@ -531,7 +579,8 @@ Records without sensitive personal data keep the reason category, notes, and doc
 - Job setup is collapsed, so the candidate pipeline comes first.
 - Interviewers can be assigned on each stage of a job. Assigned consultants and company admins can be stage interviewers. A calendar stage can queue a Self Schedule invite. An unsent Self Schedule invite follows the current stage interviewer.
 - Applications can be corrected by an admin, and every change is logged.
-- **Offer** and **reject** are separate actions. The Offer card's action is **Make offer**. An offer carries title, pay, department, location, full-time or part-time, work arrangement, worker type, and start date as fields. The offer letter and snapshot are built from those fields. Pay basis locks to the Job's pay type. Location and start date are required to send. The offer can be signed in the product. Sending an offer, and the candidate accepting it, completes the matching hiring checklist steps. Acceptance hires the person, and the start date comes from the accepted offer.
+- **Offer** and **reject** are separate actions. The Offer card's action is **Make offer**. On the job pipeline, one panel previews the offer and sends it. Draft offer terms are saved. An offer carries title, pay, department, location, full-time or part-time, work arrangement, worker type, and start date as fields. The offer letter and snapshot are built from those fields. Pay basis locks to the Job's pay type. Location and start date are required to send. The offer can be signed in the product. Sending an offer, and the candidate accepting it, completes the matching hiring checklist steps. Acceptance hires the person, and the start date comes from the accepted offer.
+- An interview-notes task arrives 30 minutes before a booked interview. Scorecard tasks wait until the interview slot ends. A no-show, cancellation, reschedule, or rejection cleans up the related tasks and holds.
 - **Panel interviews**, where several interviewers share one calendar invite.
 - Interviewers get calendar invites. Candidates can't add guests; interviewers can.
 - Booking a video interview creates a real video meeting link on a single calendar event. When a video interview will not get a video-meeting link, the product shows a warning.
@@ -539,7 +588,7 @@ Records without sensitive personal data keep the reason category, notes, and doc
 
 ### Job boards
 
-Open jobs can go out on organic feeds to Indeed and ZipRecruiter. The **Post to job boards** switch sits on the Job boards card. The source of each applicant is tracked.
+Open jobs can go out on organic feeds to Indeed and ZipRecruiter. The **Post to job boards** switch sits on the Job boards card. The job-board setup link points to the career feeds. The source of each applicant is tracked.
 
 ```mermaid
 flowchart LR
@@ -636,7 +685,7 @@ Applicants on both records levels can complete a voluntary EEO self-identificati
 
 A company can set due dates per state for Form I-9, Form W-4, state withholding forms, and new-hire reporting. When the company has not set a date, the built-in table is used.
 
-Each current person shows as **Done**, **Overdue**, **Due today**, **Due**, or **Optional**. An overdue item goes to the manager. If the manager cannot take it, it follows the person fallback chain.
+Each current person shows as **Done**, **Overdue**, **Due today**, **Due**, or **Optional**. An overdue item goes to the manager. If the manager cannot take it, it follows the person fallback chain. When a due date has no owner, an escalation owner can be assigned from that row.
 
 Automated state new-hire reporting and E-Verify are opt-in. The nightly new-hire filing engine and the E-Verify employer-agent workflow are built and turned off. A company opts in before either one files.
 
@@ -652,7 +701,7 @@ Utah E-Verify thresholds are counted by in-state W-2 employees.
 
 ### Form I-9 audit trail and retention
 
-Each Form I-9 keeps an audit trail. A retention schedule shows when that I-9 can be purged.
+Each Form I-9 keeps an audit trail. The trail is split, so each part of the form keeps its own record. Section 1 assist has guardrails. Supplement A covers a preparer or translator. A retention schedule shows when that I-9 can be purged.
 
 ### Records requests, accommodations, and injuries
 
@@ -667,7 +716,7 @@ An admin can assist an employee by seeing the same screens that employee sees. A
 > **Assisting Avery Quinn**
 > Same screens they see. Saves and punches audit as you, not as them.
 
-Every save or time punch made while assisting is recorded under the **admin's** identity, never the employee's. **Exit assist** sits at the far right of the banner.
+Every assisted action is saved to the audit log under the **admin's** identity, never the employee's. That includes an assisted e-signature. Onboarding steps are safe to repeat. Errors are clearer. **Exit assist** sits at the far right of the banner.
 
 ![Admin assist banner](docs/screenshots/admin-assist-banner.png)
 
@@ -695,7 +744,7 @@ The fallback order can be adjusted here as well.
 
 **Break pay.** The company sets the paid-break threshold. The default is 30 minutes. Completed breaks under that threshold count as paid. Longer ones are unpaid meal breaks.
 
-**Performance.** Company setup has a Performance area. Goals, Reviews, and Coaching start on. Feedback, Discipline, and PIPs are marked Coming.
+**Performance.** Company setup has a Performance area. Goals, Reviews, and Coaching start on. Feedback surveys are on. Discipline and PIPs are marked Coming.
 
 ---
 
