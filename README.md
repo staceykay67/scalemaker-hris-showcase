@@ -718,9 +718,9 @@ An admin can assist an employee by seeing the same screens that employee sees. A
 
 Every assisted action is saved to the audit log under the **admin's** identity, never the employee's. That includes an assisted e-signature. Onboarding steps are safe to repeat. Errors are clearer. **Exit assist** sits at the far right of the banner.
 
-![Admin assist banner](docs/screenshots/admin-assist-banner.png)
+![Assist banner when an admin helps a consultant](docs/screenshots/admin-assist-banner.png)
 
-*The signed-in admin's name is blurred in the lower-left corner.*
+*Assist banner when an admin helps a consultant. The record stays a consultant file only, not a W-2 employee, and does not open Form I-9. Sample data shown.*
 
 ---
 
