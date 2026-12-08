@@ -1,17 +1,21 @@
 # Scalemaker HRis — Product Showcase
 
-Scalemaker HRis is an HRIS and applicant tracking system (ATS) built for small employers and the HR consultants who support them. It covers the full employee lifecycle in one place: recruiting, hiring, onboarding, employee files, performance, contractors, time and attendance, shift scheduling, leave, expenses, messages, surveys, payroll export, offboarding, and company structure. A company can run full HR records, standalone ATS, standalone Time Keeping, ATS and Time Keeping together, or consulting only.
+Scalemaker HRis is an HRIS and applicant tracking system (ATS) built for small employers and the HR consultants who support them. It covers the full employee lifecycle in one place: recruiting, hiring, onboarding, employee files, performance, contractors, time and attendance, shift scheduling, leave, expenses, messages, surveys, payroll export, offboarding, and company structure. A company can run HR records on Basic or Lite, standalone ATS, standalone Time Keeping, ATS and Time Keeping together, or consulting only. Standalone ATS is hiring only.
 
 **Built for the employee who uses it twice a year, not the administrator who uses it twice a day.** Every screen is checked against the question "Would someone who hasn't logged in for six months know exactly what to do?", and admin depth stays behind the scenes.
 
 This repository is a **portfolio showcase**. It describes the product's design and shows screenshots taken in a demo environment. It contains no application source code, no configuration, and no customer data. Every person and company shown is a fictional demo record.
+
+**December 8, 2026.** Standalone ATS is a hiring-only package, with a hiring team and its own setup order. A new ATS company gets a first location from headquarters for the first job. Basic is the free starter.
 
 ---
 
 ## Highlights
 
 - **A two-level records model** that lets a company start without collecting sensitive personal data. Both levels run the same processes. The only difference is whether items such as Social Security number, date of birth, and bank information are stored. Home address and emergency contact can be stored as ordinary contact info on the records level without sensitive personal data.
-- **Product packages.** Besides the existing HR records packages, a company can use standalone ATS, standalone Time Keeping, or ATS and Time Keeping together, or be a consulting-only client.
+- **Product packages.** HR records run on Basic or Lite. A company can also use standalone ATS, standalone Time Keeping, or ATS and Time Keeping together, or be a consulting-only client. New HR companies start on Lite. Standalone ATS is hiring only: the hire is recorded and can be exported, and the employee file, product invite, and onboarding stay on the HR records packages. A new ATS company takes its first location from the headquarters city and state, and the first job uses that location when it is the only one.
+- **Basic, the free starter.** Basic includes 90 days, plus one 30-day extension a consultant can grant. During that time the company can have up to 150 active employees, and it can keep five open jobs. Draft jobs do not count toward that limit. Hiring is one applicant list, with Hire and Reject. An applicant can attach a resume and fill in the application. Company admins and consultants see the days remaining. When the free period ends, they are asked to choose a paid package. Sign-in and payroll export stay open, and files already saved stay available.
+- **Hiring team on standalone ATS.** Seats are Interviewer, Hiring manager, Recruiter or coordinator, and ATS admin. An invite opens Jobs & Recruiting and skips the new-hire wizard. Deactivating a member reassigns their open work, and the last ATS admin stays on the team. Each job's hiring team sets the stage interviewers. Setup order is company, locations, hiring team, jobs and the career page, offers, then go live.
 - **Human-decides gates.** A person extends every offer, and the candidate accepts. Acceptance hires the person. Nothing rejects a candidate on its own.
 - **Guided hire-to-onboard flow.** Acceptance hires the person. Pending hires are numbered, edits stay in sync from the offer through the hire, and a pending hire can have a manager. The person is Pending start, or Pending contingencies while required checks are open, and Active on the start date. A pending start stays visible if the first day moves earlier. The HRis invite, password, and mandatory new-hire wizard follow. Rescinding a pending hire withdraws an unused product invite, and the admin is told if a hire's invite did not send.
 - **Prehires.** The Employees list has a Prehires view for Pending hire, Pending contingencies, and Pending start. Active + Leave shows only Active and On leave. Prehires stay off the org chart and directory until they start. Companies that aren't storing sensitive personal data have their own onboarding checklist.
@@ -129,6 +133,8 @@ When the candidate accepts, that acceptance hires the person. Pending hires are 
 
 The Employees list has a **Prehires** view for Pending hire, Pending contingencies, and Pending start. **Active + Leave** shows only Active and On leave. Prehires stay off the org chart and directory until they start.
 
+On standalone ATS, marking the candidate hired records the hire, and that hired list can be exported. The employee file, the product invite, and onboarding stay on the HR records packages.
+
 ```mermaid
 flowchart LR
     List["Employees list"] --> Pre["Prehires: Pending hire,<br/>Pending contingencies, Pending start"]
@@ -151,7 +157,7 @@ Hiring activity is kept as a timeline on the hire and as a report. The timeline 
 
 ### Onboarding template
 
-Each company customizes its own onboarding template. The tasks a new hire receives follow that template. Companies that aren't storing sensitive personal data have their own onboarding checklist.
+Each company customizes its own onboarding template. The tasks a new hire receives follow that template. Companies that aren't storing sensitive personal data have their own onboarding checklist. On HR records, when no handbook is published, that new-hire step is completed as not applicable.
 
 ---
 
@@ -626,10 +632,23 @@ Records without sensitive personal data keep the reason category, notes, and doc
 - Applications can be corrected by an admin, and every change is logged.
 - **Offer** and **reject** are separate actions. The Offer card's action is **Make offer**. On the job pipeline, one panel previews the offer and sends it. Draft offer terms are saved. An offer carries title, pay, department, location, full-time or part-time, work arrangement, worker type, and start date as fields. The offer letter and snapshot are built from those fields. Pay basis locks to the Job's pay type. Location and start date are required to send. The offer can be signed in the product. Sending an offer, and the candidate accepting it, completes the matching hiring checklist steps. Acceptance hires the person, and the start date comes from the accepted offer.
 - An interview-notes task arrives 30 minutes before a booked interview. Scorecard tasks wait until the interview slot ends. A no-show, cancellation, reschedule, or rejection cleans up the related tasks and holds.
+- **Standalone ATS is hiring only.** Marking a candidate hired records the hire. The hired list can be exported. The employee file, the product invite, and onboarding stay on the HR records packages. The career page includes a short note about applying from LinkedIn.
 - **Panel interviews**, where several interviewers share one calendar invite.
 - Interviewers get calendar invites. Candidates can't add guests; interviewers can.
 - Booking a video interview creates a real video meeting link on a single calendar event. When a video interview will not get a video-meeting link, the product shows a warning.
 - After booking, the candidate gets **Add to your calendar** for Google Calendar, Outlook, and Apple or another calendar.
+
+### Hiring team
+
+Jobs & Recruiting includes a **Hiring team** page on standalone ATS. The seats are Interviewer, Hiring manager, Recruiter or coordinator, and ATS admin. People can be added and invited. An invite opens Jobs & Recruiting and skips the new-hire wizard. Deactivating a member reassigns their open work. The last ATS admin stays on the team. Each job has a hiring team, and that team sets the stage interviewers.
+
+```mermaid
+flowchart LR
+    Team["Hiring team"] --> Seats["Interviewer, Hiring manager,<br/>Recruiter or coordinator, ATS admin"]
+    Seats --> Invite["Invite opens Jobs and Recruiting"]
+    Invite --> Skip["Skips the new-hire wizard"]
+    Job["Each job"] --> Card["Job hiring team sets stage interviewers"]
+```
 
 ### Job boards
 
@@ -749,7 +768,7 @@ Utah E-Verify thresholds are counted by in-state W-2 employees.
 
 ### Form I-9 audit trail and retention
 
-Each Form I-9 keeps an audit trail. The trail is split, so each part of the form keeps its own record. Section 1 assist has guardrails. Supplement A covers a preparer or translator. A retention schedule shows when that I-9 can be purged.
+Each Form I-9 keeps an audit trail. The trail is split, so each part of the form keeps its own record. Section 1 assist has guardrails. Supplement A covers a preparer or translator. A Section 1 correction is stored as its own change, and an earlier Supplement A stays in the history. A correction made without a preparer does not ask that preparer to sign again. A correction made with help needs a new Supplement A before it is finished. A completed paper Form I-9 can be uploaded, and that paper date stays separate from an electronic Section 1. A retention schedule shows when that I-9 can be purged.
 
 ### Records requests, accommodations, and injuries
 
@@ -776,17 +795,43 @@ Every assisted action is saved to the audit log under the **admin's** identity, 
 
 A new company follows a guided setup wizard. **Product is the first setup question.** Guided steps, setup screens, settings tabs, and the upgrade checklist follow the chosen product only. Empty setup items stay blank. Example placeholder text was removed from HR forms. Switching companies lands people on the right work home for that company's product. Add employee and the profile invite are available for the standalone packages.
 
-Besides the existing HR records packages, a company can use standalone ATS, standalone Time Keeping, or ATS and Time Keeping together, or be a consulting-only client.
+HR records run on Basic or Lite. New HR companies start on Lite. A company can also use standalone ATS, standalone Time Keeping, or ATS and Time Keeping together, or be a consulting-only client.
+
+Standalone ATS setup follows this order: company, locations, hiring team, jobs and the career page and job boards, offers, then go live. The hiring team step stays open until the company has an ATS admin. A location on standalone ATS is a job site, with a name and an address. When a new ATS company is created with a headquarters city and state, that becomes the first location, including for a company that does not have one yet. The first job uses that location when it is the only one. Time Keeping setup covers locations with punch rules and the QR kiosk, the clock, pay periods, and schedules. Time Keeping and consulting-only leave department off the person form.
 
 ```mermaid
 flowchart TB
     Choose["Choose a product"] --> Which{"Which product"}
-    Which -->|"HR records"| Setup["Setup steps follow that product"]
-    Which -->|"Standalone ATS"| Setup
-    Which -->|"Standalone Time Keeping"| Setup
+    Which -->|"HR records on Basic or Lite"| Setup["Setup steps follow that product"]
+    Which -->|"Standalone ATS"| Ats["Company, locations, hiring team,<br/>jobs and career page, offers, go live"]
+    Which -->|"Standalone Time Keeping"| TimeSetup["Locations, clock, pay periods, schedules"]
     Which -->|"ATS and Time Keeping"| Setup
     Which -->|"Consulting only"| Setup
     Setup --> Land["Landing page for that product"]
+    Ats --> Land
+    TimeSetup --> Land
+```
+
+```mermaid
+flowchart LR
+    HQ["Headquarters city and state"] --> Loc["First location"]
+    Loc --> Job["First job uses that location"]
+```
+
+### Basic, the free starter
+
+Basic is the free HR starter. The free period is 90 days from when the company is created. A consultant can grant one 30-day extension. During the free period, the company can have up to 150 active employees. A paid package removes that cap. People already on file stay.
+
+A Basic company can have five open jobs. Draft jobs do not count toward that limit. Hiring is one applicant list. Hire and Reject stay available. An applicant can attach a resume and fill in the application. Company admins and consultants see how many days are left. When the free period ends, admins are asked to choose a paid package. Sign-in and payroll export stay open. Files already saved stay available.
+
+```mermaid
+flowchart LR
+    Start["Basic company created"] --> Window["90-day free period"]
+    Window --> Ext{"Consultant grants one 30-day extension"}
+    Ext -- "Yes" --> Longer["Free period extended once"]
+    Ext -- "No" --> EndFree["Free period ends"]
+    Longer --> EndFree
+    EndFree --> Stay["Sign-in and payroll export stay open"]
 ```
 
 Admin home leads with the next setup step and a full checklist.
