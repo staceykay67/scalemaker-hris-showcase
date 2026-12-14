@@ -6,7 +6,7 @@ Scalemaker HRis is an HRIS and applicant tracking system (ATS) built for small e
 
 This repository is a **portfolio showcase**. It describes the product's design and shows screenshots taken in a demo environment. It contains no application source code, no configuration, and no customer data. Every person and company shown is a fictional demo record.
 
-**December 8, 2026.** Standalone ATS is a hiring-only package, with a hiring team and its own setup order. A new ATS company gets a first location from headquarters for the first job. Basic is the free starter.
+**December 14, 2026.** When a hiring manager or recruiter is out, a stand-in takes over live hiring work, including the interview invite. Named owners on Lite and Premium are covered the same way. On Add job, you can paste a job description and fill the form.
 
 ---
 
@@ -16,6 +16,7 @@ This repository is a **portfolio showcase**. It describes the product's design a
 - **Product packages.** HR records run on Basic or Lite. A company can also use standalone ATS, standalone Time Keeping, or ATS and Time Keeping together, or be a consulting-only client. New HR companies start on Lite. Standalone ATS is hiring only: the hire is recorded and can be exported, and the employee file, product invite, and onboarding stay on the HR records packages. A new ATS company takes its first location from the headquarters city and state, and the first job uses that location when it is the only one.
 - **Basic, the free starter.** Basic includes 90 days, plus one 30-day extension a consultant can grant. During that time the company can have up to 150 active employees, and it can keep five open jobs. Draft jobs do not count toward that limit. Hiring is one applicant list, with Hire and Reject. An applicant can attach a resume and fill in the application. Company admins and consultants see the days remaining. When the free period ends, they are asked to choose a paid package. Sign-in and payroll export stay open, and files already saved stay available.
 - **Hiring team on standalone ATS.** Seats are Interviewer, Hiring manager, Recruiter or coordinator, and ATS admin. An invite opens Jobs & Recruiting and skips the new-hire wizard. Deactivating a member reassigns their open work, and the last ATS admin stays on the team. Each job's hiring team sets the stage interviewers. Setup order is company, locations, hiring team, jobs and the career page, offers, then go live.
+- **Hiring coverage when someone is out.** When a hiring manager or recruiter on a live offer, an open job or requisition, or active hiring work goes on leave or leaves the company, a stand-in takes over as hiring manager, recruiter, interviewer, or stage lead. The job's hiring team and the applicant's interview detail show the stand-in. A scheduled interview invite swaps to the new interviewer: the calendar invite and video link are updated, and the candidate and the new interviewer are notified. Scorecards and interview feedback stay with the applicant. If no stand-in can be found, an admin gets a Coverage task to pick one. Each move is logged. This runs on all paid packages, including standalone ATS.
 - **Human-decides gates.** A person extends every offer, and the candidate accepts. Acceptance hires the person. Nothing rejects a candidate on its own.
 - **Guided hire-to-onboard flow.** Acceptance hires the person. Pending hires are numbered, edits stay in sync from the offer through the hire, and a pending hire can have a manager. The person is Pending start, or Pending contingencies while required checks are open, and Active on the start date. A pending start stays visible if the first day moves earlier. The HRis invite, password, and mandatory new-hire wizard follow. Rescinding a pending hire withdraws an unused product invite, and the admin is told if a hire's invite did not send.
 - **Prehires.** The Employees list has a Prehires view for Pending hire, Pending contingencies, and Pending start. Active + Leave shows only Active and On leave. Prehires stay off the org chart and directory until they start. Companies that aren't storing sensitive personal data have their own onboarding checklist.
@@ -34,6 +35,7 @@ This repository is a **portfolio showcase**. It describes the product's design a
 - **Consulting time.** Consultants log billable time in quarter-hour steps against assigned clients only, with a description, consulting or HRis work, whether it is billable, and whether it is urgent. They see hours used against their monthly bank, with a one-month capped rollover. Each month is reviewed, approved, and exported for invoicing, which locks it. Late fixes go in as adjustments in the next open month.
 - **Tasks** grouped by person for admins, with recruiting to-dos included. Admins and Assist can complete their reports' tasks. Errors show inline.
 - **ATS** with the applied date, stage interviewers, paused jobs, video interviews, Self Schedule, rescheduling with limits, and an append-only scheduling history. An unsent Self Schedule invite follows the current stage interviewer. Applicants review a resume prefill before they submit and can remove a chosen resume. Word resumes preview on the page. Resume import also fills in a LinkedIn or portfolio link. The Jobs list shows job status, and a permitted user can change it. The Offer card's action is Make offer. Employees see an internal job board in their own area and can apply. Internal-only postings stay off the public careers page. Per stage, create an interview template or use an existing one. Templates have shared rating rubrics. Creation, edits, and assignment are audited. Lead-interview no-show and reschedule actions are easier to find.
+- **Paste a job description.** On Add job, besides dropping in a document, you can paste or type a job description and click Fill form. You review the result and Apply to form, same as a file import. Pasted text is not stored, and personal details are stripped. Available on paid packages, not Basic. Import keeps pay range, pay period, and schedule or work arrangement from the document even when the automatic read misses them.
 - **Recruiting reach.** Organic job feeds for Indeed and ZipRecruiter, a per-job Post to job boards switch on the Job boards card, and applicant source tracking. Open postings publish standard job-posting markup and a jobs sitemap so free job-board feeds and search can pick them up. Closed and paused postings do not. There is an Indeed setting.
 - **Employee files** for active employees, paged and filterable by name, location, and department. Profile fields are edited in place by clicking them. Background and drug screen results stay off the profile. Licenses and certificates have their own form. A company admin can help their own employee get signed in, and a consultant can help an employee at an assigned company.
 - **Display and legal names.** A preferred or display name is shown across the product. The legal name is kept for official records.
@@ -55,6 +57,7 @@ This repository is a **portfolio showcase**. It describes the product's design a
 - **Missed punches** left unresolved when a pay period closes. Setup chooses whether to hold payroll or pay that time on an off-cycle or the next payroll. The default does not hold payroll. An admin can resolve or clear one in a past pay period. Missed punches in a closed pay period and prior-period adjustments can be resolved correctly.
 - **Leave desk** in Time. Managers see dates only. A long leave for a manager asks who covers the team. The request form has Cancel, and a double-clicked request is saved once. A time-off request can start today, and the end date starts as the start date. A request can be a half day. A task opens the request, with Approve or Deny on the page.
 - **Person fallback.** Work for someone who is terminated, exiting, or on leave goes to the next active person, and the handoff is logged. Reminders re-resolve to the current right person. Role seats move automatically when someone becomes inactive.
+- **Named owners covered on Lite and Premium.** Other work a person owns also moves to a stand-in when they are on leave or exiting: open onboarding checklist steps show Covered by the stand-in, open investigations show who they are assigned to, pending e-signatures (including tax-form and I-9 employer steps) go to the stand-in, IT and drug-screen notices go to the stand-in, and open message threads say who is covering. Closed and completed items are not changed. This named-owner coverage is on the Lite and Premium HR packages only.
 - **Exits** on both records levels. A person confirms the exit, tasks route to roles, and direct reports get an interim owner before the last day. When an exit starts, the final-pay task's due date follows the work state's rule for Arizona, Utah, Colorado, and California.
 - **Employment history** for job, pay, and manager changes, including changes dated in the future.
 - **Compliance** for Form I-9, Form W-4, state withholding, and new-hire reporting, with a clear status on each person. Form I-9 has an audit trail and a retention schedule that shows when each I-9 can be purged. When a due date has no owner, an escalation owner can be assigned from that row. Automated state new-hire reporting and E-Verify are built and off until a company opts in.
@@ -570,6 +573,33 @@ When people change roles, reminders re-resolve to the current right person. Role
 
 Owners and partners can be set to **Top of company (no manager)**. They are not flagged as missing a manager. The company chooses who approves their requests.
 
+### Hiring coverage when someone is out
+
+When a hiring manager or recruiter on a live offer, an open job or requisition, or active hiring work goes on leave or leaves the company, a stand-in takes over as hiring manager, recruiter, interviewer, or stage lead. The job's hiring team and the applicant's interview detail show the stand-in.
+
+A scheduled interview invite swaps to the new interviewer. The calendar invite and video link are updated. The candidate and the new interviewer are notified. Scorecards and interview feedback stay with the applicant.
+
+If no stand-in can be found, an admin (company, HR, or ATS admin) gets a **Coverage** task to pick one. Each move is recorded in the person's permission change history. This runs on all paid packages, including standalone ATS.
+
+### Named owners on Lite and Premium
+
+On Lite and Premium, other work a person owns also moves to a stand-in when they are on leave or exiting. Open onboarding checklist steps show **Covered by** the stand-in. Open investigations show who they are assigned to. Pending e-signatures, including tax-form and I-9 employer steps, go to the stand-in. IT and drug-screen notices go to the stand-in. Open message threads say who is covering. Closed and completed items are not changed. This named-owner coverage is on the Lite and Premium HR packages only.
+
+```mermaid
+flowchart TB
+    Out["Person on leave or exiting"] --> Find{"Stand-in found"}
+    Find -- "Yes" --> StandIn["Stand-in takes over"]
+    StandIn --> Seats["Hiring manager, recruiter,<br/>interviewer, or stage lead"]
+    StandIn --> Invite["Interview invite and video link update"]
+    StandIn --> Owners["Named owners on Lite and Premium"]
+    Seats --> Log["Each move is logged"]
+    Invite --> Log
+    Owners --> Log
+    Find -- "No" --> Task["Admin Coverage task"]
+    Task --> Pick["Admin picks a stand-in"]
+    Pick --> StandIn
+```
+
 ---
 
 ## Exits
@@ -638,9 +668,17 @@ Records without sensitive personal data keep the reason category, notes, and doc
 - Booking a video interview creates a real video meeting link on a single calendar event. When a video interview will not get a video-meeting link, the product shows a warning.
 - After booking, the candidate gets **Add to your calendar** for Google Calendar, Outlook, and Apple or another calendar.
 
+### Add a job from a description
+
+On **Add job**, besides dropping in a document, you can paste or type a job description and click **Fill form**. You review the result and **Apply to form**, same as a file import. Pasted text is not stored, and personal details are stripped. Available on paid packages, not on Basic.
+
+Job description import keeps the pay range, pay period, and schedule or work arrangement from the document even when the automatic read misses them.
+
 ### Hiring team
 
 Jobs & Recruiting includes a **Hiring team** page on standalone ATS. The seats are Interviewer, Hiring manager, Recruiter or coordinator, and ATS admin. People can be added and invited. An invite opens Jobs & Recruiting and skips the new-hire wizard. Deactivating a member reassigns their open work. The last ATS admin stays on the team. Each job has a hiring team, and that team sets the stage interviewers.
+
+When a hiring manager, recruiter, interviewer, or stage lead on a live offer, an open job or requisition, or active hiring work goes on leave or leaves the company, a stand-in takes that seat. The job's hiring team and the applicant's interview detail show the stand-in. A scheduled interview invite swaps to the new interviewer: the calendar invite and video link are updated, and the candidate and the new interviewer are notified. Scorecards and interview feedback stay with the applicant. If no stand-in can be found, an admin gets a Coverage task. Each move is logged. This hiring coverage runs on all paid packages, including standalone ATS.
 
 ```mermaid
 flowchart LR
